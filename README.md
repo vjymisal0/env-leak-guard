@@ -70,3 +70,7 @@ if (results.length > 0) {
 ## License
 
 MIT © [vjymisal0](https://github.com/vjymisal0)
+
+## Support
+
+[Sponsor this project on GitHub](https://github.com/sponsors/vjymisal0).
