@@ -3,6 +3,8 @@
 > Blazing fast zero-dependency scanner to detect leaked API keys, credentials, tokens, and database secrets in source code, build outputs (`dist/`, `.next/`), and git staging.
 
 [![npm version](https://img.shields.io/npm/v/env-leak-guard.svg)](https://www.npmjs.com/package/env-leak-guard)
+[![npm downloads](https://img.shields.io/npm/dm/env-leak-guard.svg)](https://www.npmjs.com/package/env-leak-guard)
+[![CI](https://github.com/vjymisal0/env-leak-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/vjymisal0/env-leak-guard/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ## Why env-leak-guard?
