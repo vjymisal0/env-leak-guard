@@ -1,7 +1,10 @@
 {
   "name": "env-leak-guard",
-  "version": "1.0.2",
-  "funding": "https://github.com/sponsors/vjymisal0",
+  "version": "1.0.3",
+  "funding": [
+    "https://github.com/sponsors/vjymisal0",
+    "https://buymeacoffee.com/vjymisal0"
+  ],
   "description": "Blazing fast zero-dependency scanner to detect leaked API keys, tokens, credentials, and database secrets in source code, build outputs, and git staging.",
   "type": "module",
   "main": "./src/index.js",
