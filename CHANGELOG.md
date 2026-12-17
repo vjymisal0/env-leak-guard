@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.5
+
+- README: standard License section.
+- CI tests Node 18, 20, 22 and 24, matching `engines`.
+
 ## 1.0.4
 
 - Set the npm `author` field to Vijay Misal (https://github.com/vjymisal0).
