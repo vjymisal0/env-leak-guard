@@ -7,10 +7,16 @@ const target = args[0] || '.';
 
 console.log(`🔍 Scanning for exposed secrets in: ${path.resolve(target)}`);
 
-scanPath(target)
+const skipped = [];
+
+scanPath(target, { onSkip: (s) => skipped.push(s) })
   .then((findings) => {
+    for (const s of skipped) {
+      console.error(`⚠️ Not scanned (${s.reason === 'too-large' ? 'too large' : 'unreadable'}): ${s.file}`);
+    }
+
     if (findings.length === 0) {
-      console.log('✅ No exposed secrets detected! Clean scan.');
+      console.log('✅ No exposed secrets detected! ' + (skipped.length ? `${skipped.length} file(s) not scanned.` : 'Clean scan.'));
       process.exit(0);
     }
 
@@ -28,6 +34,6 @@ scanPath(target)
     process.exit(1);
   })
   .catch((err) => {
-    console.error('Scan error:', err);
+    console.error(`Scan error: ${err.message}`);
     process.exit(2);
   });
