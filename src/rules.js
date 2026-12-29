@@ -60,7 +60,8 @@ export const SECRET_RULES = [
     name: 'Private RSA/EC/OpenSSH Key',
     category: 'private_key',
     severity: 'critical',
-    regex: /-----BEGIN (?:RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----/g,
+    // Runs to the end of the line: .env files often hold the whole key on one line.
+    regex: /-----BEGIN (?:RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----.*/g,
     mask: () => '-----BEGIN PRIVATE KEY----- [REDACTED]'
   },
   {

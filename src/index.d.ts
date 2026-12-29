@@ -7,6 +7,7 @@ export interface SecretFinding {
   line: number;
   column: number;
   maskedMatch: string;
+  /** The trimmed source line, with every detected secret masked. */
   preview: string;
 }
 
@@ -14,6 +15,13 @@ export interface ScanOptions {
   ignoreFiles?: string[];
   maxFileSize?: number;
   customRules?: any[];
+  /** Called for each file that was not scanned because it is over `maxFileSize` or could not be read. */
+  onSkip?: (skipped: SkippedFile) => void;
+}
+
+export interface SkippedFile {
+  file: string;
+  reason: 'too-large' | 'unreadable';
 }
 
 export declare const SECRET_RULES: any[];
