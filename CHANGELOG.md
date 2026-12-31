@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0
+
+This version finds more. A command that passed with 1.1.0 can now fail, because some paths were not scanned.
+
+- Every path on the command line is now scanned. `env-leak-guard src dist` scanned only `src` and could report a clean scan while `dist` had a leak.
+- A folder such as `coverage` or `node_modules` is now scanned when you name it. It was reported as a clean scan. These folders are still ignored inside a project. `scanPath` changed in the same way.
+- Added `--help` and `--version`. They were read as paths and ended with an error.
+- An unknown option is now an error (exit code 2) and shows the help. Use `--` before a path that starts with a dash.
+
 ## 1.1.0
 
 - Security: the command printed the full secret on its `Snippet` line. That line, and `preview` in the API, now mask every secret on the source line. If you ran an earlier version in CI and it found a real secret, rotate that secret and delete the log.

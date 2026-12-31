@@ -36,7 +36,12 @@ npx env-leak-guard .
 
 # Scan frontend build outputs before deployment
 npx env-leak-guard dist/
+
+# Scan several paths
+npx env-leak-guard src dist
 ```
+
+`node_modules`, `coverage`, `.git` and similar folders inside a project are ignored. To scan one of them, name it.
 
 Or install globally:
 

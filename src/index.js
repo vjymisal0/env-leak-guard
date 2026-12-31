@@ -97,9 +97,12 @@ export async function scanPath(targetPath, options = {}) {
     }
 
     if (stat.isDirectory()) {
-      const base = path.basename(current);
-      if (DEFAULT_IGNORED_DIRS.has(base)) return;
-      if (base === 'cache' && path.basename(path.dirname(current)) === '.next') return;
+      // The ignore list is for folders found on the way, not for the one the caller named.
+      if (current !== root) {
+        const base = path.basename(current);
+        if (DEFAULT_IGNORED_DIRS.has(base)) return;
+        if (base === 'cache' && path.basename(path.dirname(current)) === '.next') return;
+      }
 
       const entries = await fs.promises.readdir(current);
       for (const entry of entries) {
